@@ -6,7 +6,6 @@ Une application web immersive et **Progressive Web App (PWA)** dédiée à l'uni
 
 ![Aperçu du site](./img/screenshot.png)
 ![20 years of Taylor Swift](./img/reduit_20years-of-taylor-swift.png)
-
 ---
 
 ## 🚀 Lancement rapide
@@ -32,9 +31,9 @@ Puis ouvrez [http://localhost:3000](http://localhost:3000) dans votre navigateur
 | `actus.html` | **Radar actus & anniversaires** | Un fil « quoi de neuf » avec filtres (type, ère), prochain rendez-vous, anniversaires calculés automatiquement et archives. |
 | `jeux.html` | **Jeux & créations Swiftie** | Quiz, association pochette ↔ album, atelier de friendship bracelets (export PNG) et classement personnel des albums. |
 | `liens.html` | **Kiosque de liens** | Liens triés par statut (Officiel / Documentaire / Projet de fan), raccourcis liés à un album et rappel du statut du site. |
+| `script.js` | **notification nouvelle version** | Dèsormais, lors d'une nouvelle version, il suffit de noter le n° de la version dans **const CURRENT_APP_VERSION = '2.0'**, une notification apparaitra et proposera d'ouvrir `nouveautes.html` qui sera rempli avec les nouveautés. |
 
-Les pages `index.html` (lecteur CD) et `radio.html` (web radio) sont conservées, avec la nouvelle navigation et le nouveau style.
-
+Les pages `index.html` (lecteur CD) et `radio.html` (web radio) sont conservées, avec la nouvelle navigation et le nouveau style. La page `nouveautes.html` a été créée pour présenter le mises à jour.
 ---
 
 ## ✨ Fonctionnalités
