@@ -81,6 +81,11 @@ a { color: var(--accent); }
   margin: 0 auto;
 }
 
+.header-content,
+.main-container {
+  max-width: min(1560px, 96vw);
+}
+
 .welcome-banner h1 {
   margin: 0 0 4px;
   font-size: 22px;
@@ -149,15 +154,15 @@ a { color: var(--accent); }
 }
 
 .page-container {
-  max-width: 1100px;
+  max-width: min(1520px, 95vw);
   width: 100%;
-  padding: 36px 20px 60px;
+  padding: 36px 24px 60px;
   margin: 0 auto;
   flex: 1;
 }
 
 .page-title { font-size: 30px; margin: 0 0 6px; }
-.page-lead { color: var(--ink-soft); margin: 0 0 28px; max-width: 70ch; }
+.page-lead { color: var(--ink-soft); margin: 0 0 28px; max-width: none; }
 
 .card {
   background: var(--surface);
@@ -601,8 +606,8 @@ a { color: var(--accent); }
 .tl-name { font-size: 12px; font-weight: 700; text-align: center; }
 .tl-year { font-size: 11px; color: var(--ink-mute); }
 
-.era-panel { display: grid; grid-template-columns: 220px 1fr; gap: 26px; align-items: start; }
-.era-cover { width: 220px; height: 220px; border-radius: 14px; object-fit: cover; box-shadow: var(--shadow); border: 1px solid rgba(255, 255, 255, 0.12); }
+.era-panel { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: start; }
+.era-cover { width: 260px; height: 260px; border-radius: 14px; object-fit: cover; box-shadow: var(--shadow); border: 1px solid rgba(255, 255, 255, 0.12); }
 .era-panel h2 { margin: 6px 0 4px; font-size: 28px; color: var(--ink); }
 .era-tagline { color: var(--accent); font-weight: 600; margin: 0 0 12px; }
 .era-context { margin: 0 0 14px; color: var(--ink-soft); }
@@ -784,6 +789,55 @@ a { color: var(--accent); }
   .top-tracks-section.open .toggle-icon { transform: rotate(90deg); }
   .page-container { padding: 22px 14px 50px; }
   .feed-item { grid-template-columns: 60px 1fr; gap: 12px; }
+}
+
+@media (min-width: 1100px) {
+  .timeline-wrap {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+  }
+  
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(13, minmax(0, 1fr));
+    gap: 8px;
+    overflow-x: visible;
+    padding: 4px 0;
+    scroll-snap-type: none;
+  }
+
+  .timeline::before {
+    display: none;
+  }
+
+  .tl-node {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    padding: 6px 2px;
+    border-radius: 10px;
+  }
+
+  .tl-node.active {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+
+  .tl-dot {
+    width: 44px;
+    height: 44px;
+  }
+
+  .tl-name {
+    width: 100%;
+    font-size: 11px;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

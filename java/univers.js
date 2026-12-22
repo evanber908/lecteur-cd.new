@@ -40,7 +40,7 @@
       n.classList.toggle('active', i === currentIndex);
     });
     const active = timelineEl.querySelector('.tl-node.active');
-    if (active && active.scrollIntoView) {
+    if (active && active.scrollIntoView && window.innerWidth < 1100) {
       active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     }
 
