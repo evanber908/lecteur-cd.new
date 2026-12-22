@@ -1,3 +1,73 @@
+/* --- Bannière de mise à jour PWA --- */
+.update-banner {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 520px;
+  background: linear-gradient(135deg, #1a1c23, #0d0f12);
+  border: 1px solid #818cf8;
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #ffffff;
+  font-family: sans-serif;
+  animation: slideUpBanner 0.35s ease-out;
+}
+
+@keyframes slideUpBanner {
+  from { transform: translate(-50%, 30px); opacity: 0; }
+  to { transform: translate(-50%, 0); opacity: 1; }
+}
+
+.update-banner-text {
+  font-size: 14px;
+  margin: 0;
+  color: #e5e7eb;
+}
+
+.update-banner-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.btn-update-more {
+  background-color: #818cf8;
+  color: #0d0f12;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: opacity 0.2s;
+}
+
+.btn-update-more:hover {
+  opacity: 0.9;
+}
+
+.btn-update-close {
+  background: transparent;
+  border: 1px solid #4b5563;
+  color: #9ca3af;
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-update-close:hover {
+  color: #ffffff;
+  border-color: #9ca3af;
+}
+
 /* ==========================================================================
    ÉCOUTE TAYLOR - V2 "Nuit de concert"
    Thème sombre à accent dynamique (--accent), adapté à l'ère choisie.
@@ -799,7 +869,7 @@ a { color: var(--accent); }
     padding: 18px 16px;
     box-shadow: var(--shadow);
   }
-  
+
   .timeline {
     display: grid;
     grid-template-columns: repeat(13, minmax(0, 1fr));

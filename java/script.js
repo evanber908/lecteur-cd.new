@@ -1,3 +1,51 @@
+// Numéro de la version actuelle (à incrémenter pour la prochaine maj)
+const CURRENT_APP_VERSION = '2.0';
+const STORAGE_KEY_VERSION = 'ecoute_taylor_seen_version';
+
+function checkAppUpdateNotification() {
+  // 1. Vérifie si le site est ouvert en tant que Web App installée (mode standalone)
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+
+  if (!isStandalone) return; // On ne fait rien sur un navigateur classique
+
+  // 2. Vérifie si l'utilisateur a déjà vu cette version
+  const seenVersion = localStorage.getItem(STORAGE_KEY_VERSION);
+  if (seenVersion === CURRENT_APP_VERSION) return;
+
+  // 3. Création de la bannière de notification
+  const banner = document.createElement('div');
+  banner.className = 'update-banner';
+  banner.innerHTML = `
+    <p class="update-banner-text">
+      ✨ <strong>Nouvelle version disponible (v${CURRENT_APP_VERSION}) !</strong> Découvrez les nouveautés ajoutées sur Écoute Taylor.
+    </p>
+    <div class="update-banner-actions">
+      <button class="btn-update-close" id="btnCloseUpdate">Fermer</button>
+      <a href="nouveautes.html" class="btn-update-more" id="btnMoreUpdate">
+        Nouvelle version mise à jour, en savoir plus
+      </a>
+    </div>
+  `;
+
+  document.body.appendChild(banner);
+
+  // Marquer la version comme vue quand on clique sur le bouton "En savoir plus"
+  document.getElementById('btnMoreUpdate').addEventListener('click', () => {
+    localStorage.setItem(STORAGE_KEY_VERSION, CURRENT_APP_VERSION);
+  });
+
+  // Marquer la version comme vue et fermer la bannière
+  document.getElementById('btnCloseUpdate').addEventListener('click', () => {
+    localStorage.setItem(STORAGE_KEY_VERSION, CURRENT_APP_VERSION);
+    banner.remove();
+  });
+}
+
+// Exécution au chargement de la page
+window.addEventListener('load', checkAppUpdateNotification);
+
 /* ==========================================================================
    ÉCOUTE TAYLOR - SCRIPT PRINCIPAL (java/script.js)
    ========================================================================== */

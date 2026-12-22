@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nouveautés – Écoute Taylor</title>
+  <meta name="theme-color" content="#111111">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .changelog-container {
+      max-width: 820px;
+      margin: 30px auto;
+      padding: 0 20px 50px;
+      color: #f3f4f6;
+      font-family: sans-serif;
+    }
+
+    .changelog-card {
+      background: linear-gradient(135deg, #1a1c23, #0d0f12);
+      border: 1px solid #2d323f;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .version-badge {
+      display: inline-block;
+      background-color: #818cf8;
+      color: #0d0f12;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .changelog-card h2 {
+      margin: 0 0 12px 0;
+      font-size: 20px;
+      color: #818cf8;
+    }
+
+    .changelog-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .changelog-list li {
+      background-color: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid #818cf8;
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      line-height: 1.5;
+      font-size: 15px;
+      color: #e5e7eb;
+    }
+
+    .changelog-list li strong {
+      color: #ffffff;
+    }
+
+    .changelog-list a {
+      color: #818cf8;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .changelog-list a:hover {
+      text-decoration: underline;
+    }
+
+    .back-link-wrapper {
+      text-align: center;
+      margin-top: 32px;
+    }
+
+    .back-link {
+      display: inline-block;
+      background-color: #1a1c23;
+      color: #ffffff;
+      border: 1px solid #818cf8;
+      padding: 12px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .back-link:hover {
+      background-color: #818cf8;
+      color: #0d0f12;
+    }
+
+    /* Menu partagé minimal (adaptable à ton CSS existant) */
+    .shared-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .shared-nav a {
+      color: #d1d5db;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background-color: #111318;
+      border: 1px solid #2d323f;
+      font-size: 14px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .shared-nav a:hover {
+      border-color: #818cf8;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Bandeau d'accueil / Navigation -->
+  <header class="welcome-banner">
+    <div class="header-content">
+      <div>
+        <h1>Écoute Taylor 🎵</h1>
+        <p>Notes de mise à jour de l'application</p>
+      </div>
+      <nav class="shared-nav" aria-label="Navigation principale">
+        <a href="index.html">CD</a>
+        <a href="radio.html">Radio</a>
+        <a href="univers.html">Univers</a>
+        <a href="actus.html">Actus</a>
+        <a href="jeux.html">Jeux</a>
+        <a href="liens.html">Kiosque</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenu principal -->
+  <main class="changelog-container">
+    <section class="changelog-card">
+      <span class="version-badge">Version 2.0</span>
+      <h2>Ce qu'il y a de nouveau</h2>
+      <ul class="changelog-list">
+        <li>
+          <strong>Nouveau visuel et navigation :</strong> toutes les pages partagent désormais un menu unifié <em>CD / Radio / Univers / Actus / Jeux / Kiosque</em>.
+        </li>
+        <li>
+          <strong>Univers (<a href="univers.html">univers.html</a>) :</strong> une frise interactive de 13 ères dont la couleur change l'ambiance de la page, avec des easter eggs à révéler et un lien direct vers l'album dans le lecteur CD.
+        </li>
+        <li>
+          <strong>Actus (<a href="actus.html">actus.html</a>) :</strong> un fil « à venir » avec archives et filtres. Les anniversaires d'albums sont calculés automatiquement.
+        </li>
+        <li>
+          <strong>Jeux (<a href="jeux.html">jeux.html</a>) :</strong> quiz, association pochette-album, bracelets exportables en PNG et classement personnel. Tout reste dans le navigateur.
+        </li>
+        <li>
+          <strong>Kiosque (<a href="liens.html">liens.html</a>) :</strong> liens classés <em>Officiel / Documentaire / Projet de fan</em>, avec des raccourcis par album.
+        </li>
+        <li>
+          <strong>Fichiers mis à jour :</strong> <code>sw.js</code>, <code>manifest.json</code>, la politique de confidentialité (mentionnant le stockage local) et <code>README.md</code>. Tout est 100 % statique, sans PHP ni base de données.
+        </li>
+      </ul>
+    </section>
+
+    <div class="back-link-wrapper">
+      <a href="index.html" class="back-link">← Retour au lecteur CD</a>
+    </div>
+  </main>
+
+  <script>
+    // Si l'utilisateur arrive directement sur cette page, on marque aussi la version comme vue
+    localStorage.setItem('ecoute_taylor_seen_version', '2.0');
+  </script>
+</body>
+</html>
