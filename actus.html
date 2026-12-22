@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Écoute Taylor - Radar actus & anniversaires</title>
+    <meta name="description" content="Actualités, sorties et anniversaires d'albums de Taylor Swift.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0c0b14">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header class="welcome-banner">
+      <div class="header-content">
+        <div>
+          <h1>Radar actus 📡</h1>
+          <p>Sorties, événements et anniversaires : quoi de neuf ?</p>
+        </div>
+        <div class="mode-switch-container">
+          <nav class="mode-switch" aria-label="Navigation principale"><a href="index.html" class="switch-btn">CD</a><a href="radio.html" class="switch-btn">Radio</a><a href="univers.html" class="switch-btn">Univers</a><a href="actus.html" class="switch-btn active">Actus</a><a href="jeux.html" class="switch-btn">Jeux</a><a href="liens.html" class="switch-btn">Kiosque</a></nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-container">
+      <h2 class="page-title">Quoi de neuf ?</h2>
+      <p class="page-lead">Les anniversaires d'albums sont calculés automatiquement. Les actus sont listées à la main dans <code>java/data.js</code> : le site reste 100 % statique.</p>
+
+      <div class="today-strip" id="today-strip"></div>
+
+      <div class="radar-controls">
+        <div class="filters" id="type-filters">
+          <button type="button" class="chip active" data-type="tout">Tout</button>
+          <button type="button" class="chip" data-type="sortie">Sorties</button>
+          <button type="button" class="chip" data-type="evenement">Événements</button>
+          <button type="button" class="chip" data-type="anniversaire">Anniversaires</button>
+        </div>
+        <select class="select" id="era-filter" aria-label="Filtrer par ère"></select>
+      </div>
+
+      <h3>À venir</h3>
+      <div class="feed" id="feed"></div>
+
+      <p style="margin-top:24px"><button type="button" class="btn ghost" id="btn-archive">Voir les archives</button></p>
+      <div class="feed" id="feed-archive" hidden></div>
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 Écoute Taylor — projet de fan non lucratif. |
+        <a href="#" id="link-mentions">Mentions Légales</a> |
+        <a href="#" id="link-privacy">Politique de Confidentialité</a> |
+        <a href="#" id="link-contact">Contact</a>
+      </p>
+    </footer>
+
+    <div id="modal-container" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" id="modal-close">&times;</span>
+        <div id="modal-text"></div>
+      </div>
+    </div>
+    <script src="java/data.js"></script>
+    <script src="java/common.js"></script>
+    <script src="java/actus.js"></script>
+  </body>
+</html>

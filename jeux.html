@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Écoute Taylor - Jeux & créations Swiftie</title>
+    <meta name="description" content="Quiz, association de pochettes, atelier friendship bracelets et classement personnel.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0c0b14">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header class="welcome-banner">
+      <div class="header-content">
+        <div>
+          <h1>Jeux & créations 🎮</h1>
+          <p>Testez vos connaissances et créez : tout reste sur votre appareil.</p>
+        </div>
+        <div class="mode-switch-container">
+          <nav class="mode-switch" aria-label="Navigation principale"><a href="index.html" class="switch-btn">CD</a><a href="radio.html" class="switch-btn">Radio</a><a href="univers.html" class="switch-btn">Univers</a><a href="actus.html" class="switch-btn">Actus</a><a href="jeux.html" class="switch-btn active">Jeux</a><a href="liens.html" class="switch-btn">Kiosque</a></nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-container">
+      <h2 class="page-title">Jeux &amp; créations Swiftie</h2>
+      <p class="page-lead">Vos scores, bracelets et classements sont enregistrés uniquement dans votre navigateur.</p>
+
+      <div class="game-tabs">
+        <button type="button" class="chip active" data-game-tab="quiz">🧠 Quiz</button>
+        <button type="button" class="chip" data-game-tab="match">🖼️ Pochettes</button>
+        <button type="button" class="chip" data-game-tab="bracelet">📿 Bracelets</button>
+        <button type="button" class="chip" data-game-tab="rank">🏅 Classement</button>
+      </div>
+
+      <section class="card game-panel active" id="game-quiz"><div id="quiz-box"></div></section>
+
+      <section class="card game-panel" id="game-match"><div id="match-box"></div></section>
+
+      <section class="card game-panel" id="game-bracelet">
+        <h3 style="margin-top:0">Atelier friendship bracelets</h3>
+        <p class="muted">Choisissez une couleur pour ajouter une perle, ou tapez un mot pour des perles-lettres. Cliquez sur une perle pour la retirer.</p>
+        <div class="bracelet-palette" id="bracelet-palette"></div>
+        <div class="bracelet-preview" id="bracelet-preview"></div>
+        <div class="bracelet-tools">
+          <input class="input" id="bracelet-word" type="text" placeholder="Un mot (ex : KARMA)" maxlength="24" autocomplete="off">
+          <button type="button" class="btn" id="bracelet-add-word">Ajouter le mot</button>
+          <select class="select" id="bracelet-preset" aria-label="Préréglage d'ère"></select>
+          <button type="button" class="btn ghost" id="bracelet-clear">Vider</button>
+          <button type="button" class="btn" id="bracelet-export">⬇ Exporter en image</button>
+        </div>
+      </section>
+
+      <section class="card game-panel" id="game-rank">
+        <h3 style="margin-top:0">Mon classement des albums</h3>
+        <p class="muted">Utilisez les flèches pour classer vos albums préférés du premier au dernier.</p>
+        <ol class="rank-list" id="rank-list"></ol>
+        <div class="era-actions">
+          <button type="button" class="btn" id="rank-copy">📋 Copier mon classement</button>
+          <button type="button" class="btn ghost" id="rank-reset">Réinitialiser</button>
+        </div>
+        <p class="muted" id="rank-status"></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 Écoute Taylor — projet de fan non lucratif. |
+        <a href="#" id="link-mentions">Mentions Légales</a> |
+        <a href="#" id="link-privacy">Politique de Confidentialité</a> |
+        <a href="#" id="link-contact">Contact</a>
+      </p>
+    </footer>
+
+    <div id="modal-container" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" id="modal-close">&times;</span>
+        <div id="modal-text"></div>
+      </div>
+    </div>
+    <script src="java/data.js"></script>
+    <script src="java/common.js"></script>
+    <script src="java/jeux.js"></script>
+  </body>
+</html>

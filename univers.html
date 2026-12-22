@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Écoute Taylor - Univers & Easter Eggs</title>
+    <meta name="description" content="Chronologie interactive des ères de Taylor Swift et chasse aux easter eggs.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0c0b14">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header class="welcome-banner">
+      <div class="header-content">
+        <div>
+          <h1>L'Univers de Taylor 🗝️</h1>
+          <p>Voyagez d'ère en ère : le décor change avec l'album choisi.</p>
+        </div>
+        <div class="mode-switch-container">
+          <nav class="mode-switch" aria-label="Navigation principale"><a href="index.html" class="switch-btn">CD</a><a href="radio.html" class="switch-btn">Radio</a><a href="univers.html" class="switch-btn active">Univers</a><a href="actus.html" class="switch-btn">Actus</a><a href="jeux.html" class="switch-btn">Jeux</a><a href="liens.html" class="switch-btn">Kiosque</a></nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-container">
+      <h2 class="page-title">Chronologie des ères</h2>
+      <p class="page-lead">Cliquez sur une pochette (ou utilisez les flèches ← → du clavier) pour découvrir le contexte, les moments clés et les clins d'œil cachés. Chaque easter egg trouvé est mémorisé sur votre appareil.</p>
+
+      <div class="timeline-wrap"><div class="timeline" id="timeline"></div></div>
+
+      <section class="card era-panel" id="era-panel" aria-live="polite"></section>
+
+      <section class="card eggs-card">
+        <h3>🥚 Chasse aux easter eggs</h3>
+        <div class="egg-hunt" id="egg-hunt"></div>
+        <p class="egg-counter" id="egg-counter"></p>
+        <div class="era-actions">
+          <button type="button" class="btn" id="btn-random-era">🎲 Ère au hasard</button>
+          <button type="button" class="btn ghost" id="btn-reset-eggs">Remettre à zéro</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 Écoute Taylor — projet de fan non lucratif. |
+        <a href="#" id="link-mentions">Mentions Légales</a> |
+        <a href="#" id="link-privacy">Politique de Confidentialité</a> |
+        <a href="#" id="link-contact">Contact</a>
+      </p>
+    </footer>
+
+    <div id="modal-container" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" id="modal-close">&times;</span>
+        <div id="modal-text"></div>
+      </div>
+    </div>
+    <script src="java/data.js"></script>
+    <script src="java/common.js"></script>
+    <script src="java/univers.js"></script>
+  </body>
+</html>
