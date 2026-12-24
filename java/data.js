@@ -5,7 +5,7 @@
    ========================================================================== */
 
 // --------------------------------------------------------------------------
-// 1. LES ÈRES (chronologie + easter eggs + jeux)
+// 1. LES ÈRES (chronologie + anecdotes + jeux)
 // --------------------------------------------------------------------------
 const ERAS = [
   {
@@ -19,7 +19,7 @@ const ERAS = [
       "Premiers singles : Tim McGraw, puis Teardrops on My Guitar.",
       "Le début d'une relation très directe avec son public."
     ],
-    eggs: [
+    anecdotes: [
       "Dans les livrets des premiers albums, des lettres en majuscules cachées dans les paroles forment des messages secrets.",
       "Le chiffre 13 commence déjà à apparaître : c'est son nombre fétiche (née un 13 décembre)."
     ]
@@ -35,7 +35,7 @@ const ERAS = [
       "Version Taylor's Version publiée le 9 avril 2021, avec des titres From the Vault.",
       "Premier Fearless Tour en 2009-2010."
     ],
-    eggs: [
+    anecdotes: [
       "Fearless (Taylor's Version) enrichit l'album original de six titres 'From the Vault'.",
       "Le doré de la pochette réapparaît dans les clins d'œil visuels des ères suivantes."
     ]
@@ -51,7 +51,7 @@ const ERAS = [
       "Version Taylor's Version publiée le 7 juillet 2023.",
       "Des chansons-lettres : Dear John, Mean, Back to December."
     ],
-    eggs: [
+    anecdotes: [
       "Les chansons s'adressent souvent directement à quelqu'un, comme des lettres ouvertes.",
       "Le violet de l'ère revient régulièrement dans les looks et les visuels."
     ]
@@ -67,7 +67,7 @@ const ERAS = [
       "Version Taylor's Version publiée le 12 novembre 2021, avec All Too Well (10 Minute Version).",
       "Le morceau de 10 minutes a eu un court-métrage associé."
     ],
-    eggs: [
+    anecdotes: [
       "L'écharpe rouge est devenue un symbole de l'ère et de All Too Well.",
       "La 5ᵉ piste d'un album est souvent la plus intime : c'est la 'track 5 tradition' des fans, qui commence à se dessiner ici avec All Too Well."
     ]
@@ -83,7 +83,7 @@ const ERAS = [
       "Version Taylor's Version publiée le 27 octobre 2023, avec des titres From the Vault.",
       "Singles majeurs : Shake It Off, Blank Space, Style, Bad Blood."
     ],
-    eggs: [
+    anecdotes: [
       "1989 est son année de naissance : elle est née le 13 décembre 1989.",
       "Les mouettes et les polaroïds sont les motifs visuels de l'ère."
     ]
@@ -99,7 +99,7 @@ const ERAS = [
       "Premier single : Look What You Made Me Do.",
       "Reputation Stadium Tour en 2018."
     ],
-    eggs: [
+    anecdotes: [
       "Le serpent est l'emblème visuel de l'ère, jusque sur scène.",
       "Le livret et les visuels jouent sur des typographies de presse à scandale."
     ]
@@ -115,7 +115,7 @@ const ERAS = [
       "Cruel Summer, simple album track à l'époque, devient un immense succès en 2023.",
       "La tournée prévue en 2020 est annulée par la pandémie."
     ],
-    eggs: [
+    anecdotes: [
       "Les pastels rose et bleu du visuel servent de signature à toute l'ère.",
       "Cruel Summer en piste 2 : une fois de plus, la place des pistes est loin d'être un hasard pour les fans."
     ]
@@ -131,7 +131,7 @@ const ERAS = [
       "Collaborations avec Aaron Dessner et Bon Iver.",
       "Elle reçoit le Grammy de l'album de l'année pour cet album."
     ],
-    eggs: [
+    anecdotes: [
       "cardigan, august et betty forment le 'triangle amoureux adolescent' vu sous trois points de vue.",
       "Le cardigan de la pochette est devenu un objet culte des fans."
     ]
@@ -147,7 +147,7 @@ const ERAS = [
       "Titres marquants : willow, champagne problems, no body, no crime.",
       "Collaborations avec HAIM et Bon Iver."
     ],
-    eggs: [
+    anecdotes: [
       "folklore et evermore se répondent : mêmes atmosphères, saisons différentes.",
       "L'album sort deux jours avant son anniversaire, le 13 décembre."
     ]
@@ -163,7 +163,7 @@ const ERAS = [
       "Édition 3am avec sept titres supplémentaires.",
       "Anti-Hero devient un énorme succès mondial."
     ],
-    eggs: [
+    anecdotes: [
       "Treize nuits, treize chansons dans l'édition standard : le 13 est partout.",
       "Mastermind, dernière piste de l'édition standard, est la treizième."
     ]
@@ -179,7 +179,7 @@ const ERAS = [
       "Annoncé sur scène aux Grammy Awards en février 2024.",
       "Il sort avec 15 titres supplémentaires publiés deux heures après la première version."
     ],
-    eggs: [
+    anecdotes: [
       "Le titre et l'univers visuel (machine à écrire, encre, papier) renvoient directement à l'écriture.",
       "Plusieurs fans ont relevé les références littéraires disséminées dans les titres."
     ]
@@ -195,7 +195,7 @@ const ERAS = [
       "Douze chansons au programme.",
       "Titre éponyme en duo avec Sabrina Carpenter."
     ],
-    eggs: [
+    anecdotes: [
       "Un poème d'ouverture est glissé dans les éditions physiques.",
       "Les fans ont repéré des indices et anagrammes bien avant chaque annonce."
     ]
@@ -211,7 +211,7 @@ const ERAS = [
       "Nouveaux titres : Patient Zero, Cleveland!, Pink Clouding et Babylon.",
       "L'album passe à 16 titres."
     ],
-    eggs: [
+    anecdotes: [
       "Les fans avaient repéré un anagramme du mot 'encore' avant l'annonce.",
       "Cleveland! est la ville d'origine de Travis Kelce, selon la presse."
     ]

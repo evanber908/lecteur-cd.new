@@ -1,20 +1,13 @@
 /* ==========================================================================
-   MODULE 1 : CHRONOLOGIE & EASTER EGGS (java/univers.js)
+   MODULE 1 : CHRONOLOGIE (java/univers.js)
    ========================================================================== */
 (function () {
   const timelineEl = document.getElementById('timeline');
   const panelEl = document.getElementById('era-panel');
-  const eggsEl = document.getElementById('egg-hunt');
-  const counterEl = document.getElementById('egg-counter');
   const randomBtn = document.getElementById('btn-random-era');
-  const resetBtn = document.getElementById('btn-reset-eggs');
   if (!timelineEl || !panelEl) return;
 
-  const EGGS_KEY = 'et_eggs_found';
   let currentIndex = 0;
-  let found = new Set(store.get(EGGS_KEY, []));
-
-  const totalEggs = ERAS.reduce((n, e) => n + e.eggs.length, 0);
 
   function renderTimeline() {
     timelineEl.innerHTML = ERAS.map((era, i) => `
@@ -57,8 +50,8 @@
             <ul>${era.moments.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
           </div>
           <div>
-            <h3>Références &amp; clins d'œil</h3>
-            <ul>${era.eggs.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
+            <h3>Anecdotes</h3>
+            <ul>${era.anecdotes.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
           </div>
         </div>
         <div class="era-actions">
@@ -67,32 +60,6 @@
         </div>
       </div>
     `;
-
-    renderEggs(era);
-  }
-
-  function renderEggs(era) {
-    eggsEl.innerHTML = era.eggs.map((text, i) => {
-      const key = `${era.id}:${i}`;
-      const isFound = found.has(key);
-      return `<button type="button" class="egg ${isFound ? 'found' : ''}" data-key="${key}">
-        ${isFound ? '🥚 ' + esc(text) : '🥚 Easter egg n°' + (i + 1) + ' de cette ère : cliquez pour le révéler'}
-      </button>`;
-    }).join('');
-
-    eggsEl.querySelectorAll('.egg').forEach((btn, i) => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.key;
-        if (found.has(key)) found.delete(key); else found.add(key);
-        store.set(EGGS_KEY, Array.from(found));
-        renderEggs(era);
-      });
-    });
-    updateCounter();
-  }
-
-  function updateCounter() {
-    counterEl.textContent = `Easter eggs trouvés : ${found.size} / ${totalEggs}`;
   }
 
   // Navigation clavier
@@ -105,15 +72,6 @@
   if (randomBtn) {
     randomBtn.addEventListener('click', () => {
       selectEra(Math.floor(Math.random() * ERAS.length));
-    });
-  }
-
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      if (!confirm('Remettre à zéro les easter eggs trouvés ?')) return;
-      found = new Set();
-      store.set(EGGS_KEY, []);
-      renderEggs(ERAS[currentIndex]);
     });
   }
 

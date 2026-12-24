@@ -114,9 +114,7 @@ body::before {
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(ellipse at 15% 0%, rgba(197, 139, 255, 0.18), transparent 55%),
-    radial-gradient(ellipse at 90% 100%, rgba(255, 122, 200, 0.12), transparent 50%),
-    linear-gradient(rgba(12, 11, 20, 0.9), rgba(12, 11, 20, 0.94)),
+    linear-gradient(rgb(0 0 0 / 50%), rgb(137 137 137 / 60%)),
     url('img/20years-of-taylor-swift.png') center / cover no-repeat;
   z-index: -1;
   pointer-events: none;
@@ -649,7 +647,7 @@ a { color: var(--accent); }
 }
 
 /* ==========================================================================
-   MODULE 1 : CHRONOLOGIE & EASTER EGGS
+   MODULE 1 : CHRONOLOGIE
    ========================================================================== */
 .timeline-wrap { position: relative; margin-bottom: 26px; }
 .timeline {
@@ -686,18 +684,6 @@ a { color: var(--accent); }
 .era-cols ul { margin: 0; padding-left: 18px; color: var(--ink-soft); font-size: 14px; }
 .era-cols li { margin-bottom: 6px; }
 .era-actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
-
-.eggs-card { margin-top: 26px; }
-.eggs-card h3 { margin: 0 0 10px; }
-.egg-hunt { display: grid; gap: 10px; }
-.egg {
-  background: var(--surface-2); border: 1px dashed var(--line); border-radius: 12px;
-  padding: 12px 14px; cursor: pointer; color: var(--ink-soft); font-size: 14px;
-  transition: border-color 0.2s, background 0.2s;
-}
-.egg:hover { border-color: var(--accent); }
-.egg.found { border-style: solid; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface-2)); color: var(--ink); }
-.egg-counter { font-size: 13px; color: var(--ink-mute); margin-top: 10px; }
 
 /* ==========================================================================
    MODULE 2 : RADAR ACTUS
