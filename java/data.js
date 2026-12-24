@@ -237,7 +237,10 @@ const NEWS = [
   { date: "2023-07-07", type: "sortie", era: "speaknow", title: "Speak Now (Taylor's Version)", text: "Réenregistrement de l'album de 2010." },
   { date: "2023-03-17", type: "evenement", era: "midnights", title: "Début de l'Eras Tour", text: "Premier concert à Glendale, Arizona." },
   { date: "2021-11-12", type: "sortie", era: "red", title: "Red (Taylor's Version)", text: "Avec All Too Well (10 Minute Version)." },
-  { date: "2021-04-09", type: "sortie", era: "fearless", title: "Fearless (Taylor's Version)", text: "Premier réenregistrement d'un album complet." }
+  { date: "2017-11-10", type: "sortie", era: "reputation", title: "Sortie de Reputation", text: "Il s'écoule à 1,2 million d'exemplaires aux États-Unis lors de sa première semaine." },
+  { date: "2014-10-27", type: "sortie", era: "1989", title: "Sortie de 1989", text: "1989 a marqué sa transition officielle vers la musique pop et dépassant 1,3 million de ventes dès sa première semaine."},
+  { date: "2008-11-11", type: "sortie", era: "fearless", title: "Sortie de Fearless", text: "Sortie de son deuxième album, Fearless, porté par des titres emblématiques qui lui valent ses premiers Grammy Awards."},
+  { date: "2006-10-24", type: "sortie", era: "debut", title: "Sortie de Taylor Swift", text: "Parution de son premier album éponyme, Taylor Swift, qui lance officiellement sa carrière dans la musique country."},
 ];
 
 // --------------------------------------------------------------------------
