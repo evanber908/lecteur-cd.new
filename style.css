@@ -128,6 +128,16 @@ body[data-era]::before {
 
 a { color: var(--accent); }
 
+p,
+#margin-top-24{
+  margin-top: 24px;
+}
+
+p,
+#margin-top-0 {
+  margin-top: 0%;
+}
+
 /* ---------- En-tête & navigation ---------- */
 .welcome-banner {
   width: 100%;

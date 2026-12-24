@@ -75,7 +75,7 @@ const legalContent = {
     <h3>1. Collecte des données</h3>
     <p>Le site <strong>Écoute Taylor</strong> ne collecte, ne stocke et ne traite aucune donnée personnelle sur un serveur.</p>
     <h3>2. Stockage local</h3>
-    <p>Certaines fonctions (top des titres écoutés, scores du quiz, easter eggs trouvés, bracelet, classement) enregistrent des données <strong>uniquement dans votre navigateur</strong> (localStorage). Elles ne sont jamais envoyées ailleurs et vous pouvez les effacer à tout moment.</p>
+    <p>Certaines fonctions (top des titres écoutés, scores du quiz, bracelet, classement) enregistrent des données <strong>uniquement dans votre navigateur</strong> (localStorage). Elles ne sont jamais envoyées ailleurs et vous pouvez les effacer à tout moment.</p>
     <h3>3. Cookies et lecteurs tiers</h3>
     <p>Ce site intègre l'API du lecteur vidéo YouTube (Google LLC). L'utilisation de ce lecteur peut entraîner le dépôt de cookies de mesure d'audience par YouTube.</p>
     <p>Pour en savoir plus, consultez la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Politique de confidentialité de Google</a>.</p>

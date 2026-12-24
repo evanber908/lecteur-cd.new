@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ecoute-taylor-v2.0';
+const CACHE_NAME = 'ecoute-taylor-v2.1';
 const ASSETS_TO_CACHE = [
   './',
   './nouveautes.html',
@@ -28,7 +28,7 @@ const ASSETS_TO_CACHE = [
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
-      Promise.all(ASSETS_TO_CACHE.map((url) => cache.add(url).catch(() => null)))
+      Promise.all(ASSETS_TO_CACHE.map((url) => cache.add(new Request(url, { cache: 'reload' })).catch(() => null)))
     )
   );
   self.skipWaiting();
@@ -44,18 +44,18 @@ self.addEventListener('activate', (e) => {
   self.clients.claim();
 });
 
-// Fetch : réseau d'abord pour les pages (contenu à jour), cache en secours ;
-// cache d'abord pour le reste. Les API externes (YouTube, NRJ, proxy) ne sont pas interceptées.
+// Fetch : réseau d'abord pour les pages, le JS et le CSS (toujours à jour ensemble),
+// cache en secours ; cache d'abord pour le reste. Les API externes (YouTube, NRJ, proxy) ne sont pas interceptées.
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
 
-  const isPage = e.request.mode === 'navigate' || url.pathname.endsWith('data.js');
+  const isPage = e.request.mode === 'navigate' || /\.(js|css)$/.test(url.pathname);
 
   if (isPage) {
     e.respondWith(
-      fetch(e.request)
+      fetch(e.request, { cache: 'no-cache' })
         .then((response) => {
           if (response && response.status === 200) {
             const clone = response.clone();
