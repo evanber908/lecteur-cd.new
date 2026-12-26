@@ -27,25 +27,24 @@ Puis ouvrez [http://localhost:3000](http://localhost:3000) dans votre navigateur
 
 | Page | Module | Ce que voit le visiteur |
 |---|---|---|
-| `univers.html` | **Chronologie & Easter Eggs** | Une frise interactive des 13 ères (de *Taylor Swift* à *The Life of a Showgirl : The Encore*). Chaque ère change l'ambiance de la page et affiche contexte, moments clés et clins d'œil. |
+| `univers.html` | **Chronologie** | Une frise interactive des 13 ères (de *Taylor Swift* à *The Life of a Showgirl : The Encore*). Chaque ère change l'ambiance de la page et affiche contexte, moments clés et clins d'œil. |
 | `actus.html` | **Radar actus & anniversaires** | Un fil « quoi de neuf » avec filtres (type, ère), prochain rendez-vous, anniversaires calculés automatiquement et archives. |
-| `jeux.html` | **Jeux & créations Swiftie** | Quiz, association pochette ↔ album, atelier de friendship bracelets (export PNG) et classement personnel des albums. |
+| `jeux.html` | **Jeux & créations Swiftie** |Un jeu du moment est disponible, en lien avec la saison... Quiz, association pochette ↔ album, atelier de friendship bracelets (export PNG) et classement personnel des albums. |
 | `liens.html` | **Kiosque de liens** | Liens triés par statut (Officiel / Documentaire / Projet de fan), raccourcis liés à un album et rappel du statut du site. |
-| `script.js` | **notification nouvelle version** | Dèsormais, lors d'une nouvelle version, il suffit de noter le n° de la version dans **const CURRENT_APP_VERSION = '2.0'**, une notification apparaitra et proposera d'ouvrir `nouveautes.html` qui sera rempli avec les nouveautés. |
+| `java/script.js` | **notification nouvelle version** | Dsormais, lors d'une nouvelle version, il suffit de noter le n° de la version dans **const CURRENT_APP_VERSION = '2.0'**, une notification apparaitra et proposera d'ouvrir `nouveautes.html` qui sera rempli avec les nouveautés. |
 
-Les pages `index.html` (lecteur CD) et `radio.html` (web radio) sont conservées, avec la nouvelle navigation et le nouveau style. La page `nouveautes.html` a été créée pour présenter le mises à jour.
+Les pages `index.html` (lecteur CD) et `radio.html` (web radio) sont conservées, avec la nouvelle navigation et le nouveau style. La page `nouveautes.html` a été créée pour présenter les mises à jour.
 ---
 
 ## ✨ Fonctionnalités
 
-### 🗝️ Chronologie & Easter Eggs (`univers.html`)
+### 🗝️ Chronologie (`univers.html`)
 
 - **Frise interactive** : 13 ères, de 2006 à 2026, navigables à la souris, au tactile ou avec les flèches ← → du clavier.
 - **Ambiance par ère** : la couleur d'accent et le fond de la page s'adaptent à l'album sélectionné.
 - **Fiche d'ère** : date de sortie, accroche, contexte, moments clés, références et clins d'œil.
-- **Chasse aux easter eggs** : cliquez pour révéler chaque clin d'œil ; le compteur (trouvés / total) est conservé dans le `localStorage`.
 - **Liens vers le lecteur** : « ▶ Écouter dans le lecteur CD » ouvre `index.html?album=…` directement sur la liste de pistes de l'album ; « Ressources liées » ouvre le kiosque.
-- **Ère au hasard** et remise à zéro des easter eggs.
+- **Ère au hasard**
 
 ### 📡 Radar actus & anniversaires (`actus.html`)
 
@@ -54,9 +53,11 @@ Les pages `index.html` (lecteur CD) et `radio.html` (web radio) sont conservées
 - **Bandeau du jour** : met en avant l'événement du jour et le prochain rendez-vous (décompte en jours).
 - **Anniversaires automatiques** : calculés à partir des dates de sortie de chaque album et de l'anniversaire de Taylor (13 décembre) : aucune mise à jour manuelle n'est nécessaire.
 - **Sans serveur** : les actus sont une simple liste dans `java/data.js` (voir *Ajouter du contenu*).
+- **Notification** : affichée lors de l'ouverture de l'appli le jour concerné.
 
 ### 🎮 Jeux & créations Swiftie (`jeux.html`)
 
+- **jeu du moment** : Jeu en lien avec la saison qui change régulièrement.
 - **Quiz** : 8 questions mélangées, explication après chaque réponse, meilleur score mémorisé.
 - **Association d'ères** : relier 6 pochettes tirées au hasard à leur album, avec compteur d'erreurs et record.
 - **Atelier friendship bracelets** : perles de couleur (palette tirée des ères), perles-lettres pour écrire un mot, préréglages inspirés d'une ère, **export en image PNG**.
@@ -128,7 +129,7 @@ Tout le contenu éditorial des nouveaux modules est dans **`java/data.js`** :
 Il suffit de modifier le fichier, de commiter et de pousser : GitHub Pages republie le site.
 Pensez à incrémenter `CACHE_NAME` dans `sw.js` si vous changez des fichiers statiques.
 
-> ℹ️ Les dates et faits de `data.js` sont une base à relire et compléter : les « easter eggs » sont des références repérées par les fans, pas des informations officielles.
+> ℹ️ Les dates et faits de `data.js` sont une base à relire et compléter
 
 ---
 
@@ -138,7 +139,7 @@ Pensez à incrémenter `CACHE_NAME` dans `sw.js` si vous changez des fichiers st
 lecteur-cd/
 ├── img/
 │   ├── 20years-of-taylor-swift.png           # Image "20 Years" (en-tête, filigrane)
-│   ├── favicon.svg                            # Icône du site (onglet navigateur)
+│   ├── favicon.svg                           # Icône du site (onglet navigateur)
 │   ├── icon-192_20years-of-taylor-swift.png  # Icône PWA 192×192
 │   ├── icon-512_20years-of-taylor-swift.png  # Icône PWA 512×512
 │   ├── reduit_20years-of-taylor-swift.png    # Image réduite pour le README

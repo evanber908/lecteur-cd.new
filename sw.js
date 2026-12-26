@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ecoute-taylor-v2.3';
+const CACHE_NAME = 'ecoute-taylor-v2.4';
 const ASSETS_TO_CACHE = [
   './',
   './nouveautes.html',
@@ -13,6 +13,7 @@ const ASSETS_TO_CACHE = [
   './java/script.js',
   './java/radio.js',
   './java/data.js',
+  './java/popup.js',
   './java/common.js',
   './java/univers.js',
   './java/actus.js',
