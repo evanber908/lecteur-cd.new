@@ -138,6 +138,11 @@ p,
   margin-top: 0%;
 }
 
+div
+#margin-bottom-20 {
+  margin-bottom : 20px;
+}
+
 /* ---------- En-tête & navigation ---------- */
 .welcome-banner {
   width: 100%;

@@ -31,7 +31,8 @@ Puis ouvrez [http://localhost:3000](http://localhost:3000) dans votre navigateur
 | `actus.html` | **Radar actus & anniversaires** | Un fil « quoi de neuf » avec filtres (type, ère), prochain rendez-vous, anniversaires calculés automatiquement et archives. |
 | `jeux.html` | **Jeux & créations Swiftie** |Un jeu du moment est disponible, en lien avec la saison... Quiz, association pochette ↔ album, atelier de friendship bracelets (export PNG) et classement personnel des albums. |
 | `liens.html` | **Kiosque de liens** | Liens triés par statut (Officiel / Documentaire / Projet de fan), raccourcis liés à un album et rappel du statut du site. |
-| `java/script.js` | **notification nouvelle version** | Dsormais, lors d'une nouvelle version, il suffit de noter le n° de la version dans **const CURRENT_APP_VERSION = '2.0'**, une notification apparaitra et proposera d'ouvrir `nouveautes.html` qui sera rempli avec les nouveautés. |
+| `java/script.js` | **notification nouvelle version** | Désormais, lors d'une nouvelle version, il suffit de noter le n° de la version dans **const CURRENT_APP_VERSION = '2.0'**, une notification apparaitra et proposera d'ouvrir `nouveautes.html` qui sera rempli avec les nouveautés. |
+| `java/popup.js` | **notification date importatnte** | quand on ouvre le site un jour anniversaire d'une date de data.js, il affiche la pochette, le titre, le texte et le nombre d'années écoulées. Il apparaît jusqu'à ce qu'on le ferme, puis plus de la journée. |
 
 Les pages `index.html` (lecteur CD) et `radio.html` (web radio) sont conservées, avec la nouvelle navigation et le nouveau style. La page `nouveautes.html` a été créée pour présenter les mises à jour.
 ---
@@ -146,6 +147,7 @@ lecteur-cd/
 │   └── screenshot.png                        # Aperçu du site pour le README
 ├── img attente/                              # Anciennes icônes (archivées)
 ├── java/
+│   ├── popup.js                              #NOUVEAU : popup lors d'une date importante
 │   ├── script.js                             # Lecteur CD, albums, top titres, recherche
 │   ├── radio.js                              # Web radio et Media Session
 │   ├── data.js                               # NOUVEAU : ères, actus, quiz, liens
