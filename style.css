@@ -800,6 +800,44 @@ p,
 .score-line { font-size: 18px; margin: 10px 0; }
 .muted { color: var(--ink-mute); font-size: 13px; }
 
+.holiday-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.holiday-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.holiday-clue {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.12), rgba(248, 113, 113, 0.12));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.holiday-clue p { margin: 6px 0 0; color: var(--ink-soft); }
+.holiday-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+.holiday-gift {
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.holiday-gift:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-2px); }
+.holiday-gift.right { background: #12402a; border-color: #34d399; }
+.holiday-gift.wrong { background: #4a1620; border-color: #f87171; }
 /* ==========================================================================
    MODULE 4 : KIOSQUE
    ========================================================================== */

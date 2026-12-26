@@ -410,7 +410,7 @@ const NEWS = [
 ];
 
 // --------------------------------------------------------------------------
-// 3. QUIZ
+// 3a. QUIZ
 // --------------------------------------------------------------------------
 const QUIZ = [
   { q: "Quel album porte l'année de naissance de Taylor ?", options: ["Red", "1989", "Lover", "Midnights"], a: 1, why: "Elle est née en 1989, le 13 décembre." },
@@ -421,6 +421,68 @@ const QUIZ = [
   { q: "Quel album a été entièrement écrit par Taylor seule ?", options: ["Fearless", "Speak Now", "Red", "1989"], a: 1, why: "Speak Now est un album écrit sans coauteur." },
   { q: "Combien de titres compte The Life of a Showgirl : The Encore ?", options: ["12", "14", "16", "31"], a: 2, why: "12 titres d'origine plus 4 nouveaux." },
   { q: "Quel album est la sœur jumelle de folklore ?", options: ["Lover", "evermore", "Red", "Midnights"], a: 1, why: "evermore est sorti en décembre 2020 avec la même équipe." }
+];
+
+// --------------------------------------------------------------------------
+// 3b. JEU DU MOMENT (Noël & fin d'année)
+// --------------------------------------------------------------------------
+const HOLIDAY_GAME = [
+  {
+    tag: "Sapin & neige",
+    clue: "Un chalet enneigé, des guirlandes et une chanson de Noël sortie en 2019 : à quelle ère rattacher l'esprit « Christmas Tree Farm » ?",
+    options: ["Lover", "Fearless", "1989", "reputation"],
+    a: 0,
+    why: "Christmas Tree Farm est parue pendant l'ère Lover (décembre 2019)."
+  },
+  {
+    tag: "11 décembre",
+    clue: "Une sortie surprise en plein hiver, à deux jours de son anniversaire, avec des manteaux en forêt.",
+    options: ["folklore", "evermore", "Midnights", "Speak Now"],
+    a: 1,
+    why: "evermore est sortie le 11 décembre 2020, juste avant le 13 décembre."
+  },
+  {
+    tag: "Minuit & réveillon",
+    clue: "Treize comptes à rebours nocturnes et un duo hivernal intitulé Snow on the Beach.",
+    options: ["Red", "TTPD", "Midnights", "Debut"],
+    a: 2,
+    why: "Snow on the Beach (avec Lana Del Rey) appartient à l'ère Midnights."
+  },
+  {
+    tag: "Écharpe d'hiver",
+    clue: "Le souvenir d'un pull ou d'une écharpe oubliée à la fin de l'année, devenu un classique des playlists d'hiver.",
+    options: ["Red", "Lover", "Showgirl", "evermore"],
+    a: 0,
+    why: "All Too Well et son écharpe sont l'un des symboles les plus célèbres de Red."
+  },
+  {
+    tag: "31 décembre",
+    clue: "Dans New Year's Day, quel moment de la nuit du réveillon est célébré après la fête ?",
+    options: ["Le feu d'artifice", "Balayer les éclats de verre au petit matin", "Le compte à rebours TV", "L'ouverture des cadeaux"],
+    a: 1,
+    why: "La chanson met en scène le lendemain matin du réveillon, quand tout le monde est parti."
+  },
+  {
+    tag: "Bilan de tournée",
+    clue: "En décembre 2024, quelle étape marque la clôture historique de l'Eras Tour ?",
+    options: ["Londres", "Tokyo", "Vancouver", "Paris"],
+    a: 2,
+    why: "L'Eras Tour s'est achevé le 8 décembre 2024 à Vancouver."
+  },
+  {
+    tag: "Série documentaire",
+    clue: "En décembre 2025, quel rendez-vous prolonge l'esprit de fin d'année autour du final de la tournée ?",
+    options: ["The End of an Era", "Miss Americana", "Folklore Sessions", "Speak Now Live"],
+    a: 0,
+    why: "The End of an Era a débuté en décembre 2025 sur Disney+."
+  },
+  {
+    tag: "Rappel de fin d'année",
+    clue: "Quelle réédition de 2026 ajoute quatre titres supplémentaires (Patient Zero, Cleveland!, Pink Clouding, Babylon) ?",
+    options: ["Red TV", "The Encore", "Fearless TV", "1989 TV"],
+    a: 1,
+    why: "The Life of a Showgirl : The Encore est sortie le 25 septembre 2026."
+  }
 ];
 
 // --------------------------------------------------------------------------

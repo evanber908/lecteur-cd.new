@@ -24,7 +24,7 @@
   }
   tabs.forEach((t) => t.addEventListener('click', () => showTab(t.dataset.gameTab)));
   const hash = location.hash.replace('#', '');
-  if (['quiz', 'match', 'bracelet', 'rank'].includes(hash)) showTab(hash);
+  if (['holiday', 'quiz', 'match', 'bracelet', 'rank'].includes(hash)) showTab(hash);
 
   // ======================================================================
   // 1. QUIZ
@@ -346,4 +346,111 @@
       }
     });
   }
+
+  // ======================================================================
+  // 5. JEU DU MOMENT : LA HOTTE DE MINUIT (Noël & fin d'année)
+  // ======================================================================
+  const holidayBox = document.getElementById('holiday-box');
+  const HOLIDAY_BEST_KEY = 'et_holiday_best';
+  const HOLIDAY_TOTAL = 6;
+
+  let holidayDeck = [];
+  let holidayIndex = 0;
+  let holidayScore = 0;
+  let holidayStreak = 0;
+  let holidayBestStreak = 0;
+
+  function startHoliday() {
+    if (typeof HOLIDAY_GAME === 'undefined' || !HOLIDAY_GAME.length) return;
+    holidayDeck = shuffle(HOLIDAY_GAME).slice(0, Math.min(HOLIDAY_TOTAL, HOLIDAY_GAME.length));
+    holidayIndex = 0;
+    holidayScore = 0;
+    holidayStreak = 0;
+    holidayBestStreak = 0;
+    renderHolidayRound();
+  }
+
+  function renderHolidayRound() {
+    const round = holidayDeck[holidayIndex];
+    const best = store.get(HOLIDAY_BEST_KEY, 0);
+    holidayBox.innerHTML = `
+      <div class="holiday-header">
+        <div>
+          <h3 class="margin-top-0">🎄 La Hotte de Minuit</h3>
+          <p class="muted" style="margin:0">Choisissez le bon paquet Swiftie pour chaque indice de Noël et de fin d'année.</p>
+        </div>
+        <div class="holiday-badges">
+          <span class="pill">Manche ${holidayIndex + 1}/${holidayDeck.length}</span>
+          <span class="pill">Points : ${holidayScore}</span>
+          <span class="pill">Série : ${holidayStreak}</span>
+          <span class="pill">Record : ${best}</span>
+        </div>
+      </div>
+      <div class="holiday-clue">
+        <span class="pill">${esc(round.tag)}</span>
+        <p>${esc(round.clue)}</p>
+      </div>
+      <div class="holiday-grid">
+        ${round.options.map((opt, i) => `
+          <button type="button" class="holiday-gift" data-i="${i}">
+            <span>🎁 Paquet ${i + 1}</span>
+            <strong>${esc(opt)}</strong>
+          </button>
+        `).join('')}
+      </div>
+      <p class="quiz-feedback" id="holiday-feedback"></p>
+    `;
+    holidayBox.querySelectorAll('.holiday-gift').forEach((btn) => {
+      btn.addEventListener('click', () => pickHolidayGift(Number(btn.dataset.i)));
+    });
+  }
+
+  function pickHolidayGift(choice) {
+    const round = holidayDeck[holidayIndex];
+    const buttons = holidayBox.querySelectorAll('.holiday-gift');
+    buttons.forEach((btn, i) => {
+      btn.disabled = true;
+      if (i === round.a) btn.classList.add('right');
+      else if (i === choice) btn.classList.add('wrong');
+    });
+
+    const isRight = choice === round.a;
+    if (isRight) {
+      holidayStreak++;
+      holidayBestStreak = Math.max(holidayBestStreak, holidayStreak);
+      holidayScore += 100 + (holidayStreak - 1) * 25;
+    } else {
+      holidayStreak = 0;
+    }
+
+    const fb = document.getElementById('holiday-feedback');
+    fb.innerHTML = `${isRight ? '✨ Paquet trouvé !' : '❄️ Mauvais ruban.'} ${esc(round.why)}
+      <br><button type="button" class="btn" id="holiday-next" style="margin-top:12px">
+      ${holidayIndex + 1 < holidayDeck.length ? 'Paquet suivant →' : 'Ouvrir mon bilan de fin d\'année'}</button>`;
+    document.getElementById('holiday-next').addEventListener('click', () => {
+      holidayIndex++;
+      if (holidayIndex < holidayDeck.length) renderHolidayRound();
+      else finishHoliday();
+    });
+  }
+
+  function finishHoliday() {
+    const prevBest = store.get(HOLIDAY_BEST_KEY, 0);
+    const isRecord = holidayScore > prevBest;
+    if (isRecord) store.set(HOLIDAY_BEST_KEY, holidayScore);
+
+    let mention = 'Lutine du studio en rodage';
+    if (holidayScore >= 750) mention = 'Étoile du sapin Eras Tour';
+    else if (holidayScore >= 500) mention = 'Maîtresse des cadeaux de minuit';
+
+    holidayBox.innerHTML = `
+      <h3 class="quiz-q">🥂 Bilan de fin d'année</h3>
+      <p class="score-line">Score final : <b>${holidayScore} pts</b> — Mention : <b>${esc(mention)}</b></p>
+      <p class="muted">Meilleure série d'affilée : ${holidayBestStreak} / ${holidayDeck.length} • ${isRecord ? '🏆 Nouveau record local !' : `Record : ${Math.max(prevBest, holidayScore)} pts`}</p>
+      <button type="button" class="btn" id="holiday-restart">Rejouer la hotte</button>
+    `;
+    document.getElementById('holiday-restart').addEventListener('click', startHoliday);
+  }
+
+  if (holidayBox) startHoliday();
 })();
