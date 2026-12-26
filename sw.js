@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ecoute-taylor-v2.4';
+const CACHE_NAME = 'ecoute-taylor-v2.0.0';
 const ASSETS_TO_CACHE = [
   './',
   './nouveautes.html',
