@@ -104,7 +104,7 @@
   let matchState = null;
 
   function startMatch() {
-    const picked = shuffle(ERAS).slice(0, 6);
+    const picked = shuffle(ERAS.filter((e) => !e.tv)).slice(0, 6);
     matchState = { picked, covers: shuffle(picked), names: shuffle(picked), selected: null, done: 0, errors: 0 };
     renderMatch();
   }
