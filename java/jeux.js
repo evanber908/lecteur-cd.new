@@ -104,7 +104,9 @@
   let matchState = null;
 
   function startMatch() {
-    const picked = shuffle(ERAS.filter((e) => !e.tv)).slice(0, 6);
+    // Une Taylor's Version n'entre dans le jeu que si son image diffère de toutes les autres
+    const playable = ERAS.filter((e) => !e.tv || !ERAS.some((o) => o !== e && o.gameCover === e.gameCover));
+    const picked = shuffle(playable).slice(0, 6);
     matchState = { picked, covers: shuffle(picked), names: shuffle(picked), selected: null, done: 0, errors: 0 };
     renderMatch();
   }
@@ -116,7 +118,7 @@
       <div class="match-split">
         <div class="match-grid" id="match-covers">
           ${s.covers.map((e) => `<div class="match-card" data-id="${e.id}" data-side="cover">
-            <img src="${e.cover}" alt="Pochette à identifier"></div>`).join('')}
+            <img src="${e.gameCover}" alt="Pochette à identifier"></div>`).join('')}
         </div>
         <div class="match-grid" id="match-names" style="grid-template-columns:1fr">
           ${s.names.map((e) => `<div class="match-card" data-id="${e.id}" data-side="name">${esc(e.title)}</div>`).join('')}

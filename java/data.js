@@ -5,13 +5,91 @@
    ========================================================================== */
 
 // --------------------------------------------------------------------------
+// 0. POCHETTES (c'est ici qu'on change les images)
+//    pochette : image affichée dans la frise, les actus, le kiosque et le classement
+//    jeu      : image SANS le nom de l'album pour le jeu d'association
+//               (laisser "" pour reprendre la pochette)
+//    Valeur possible : un lien "https://..." ou un fichier "img/pochettes/red.jpg"
+//    Les versions "-tv" sont les Taylor's Version.
+// --------------------------------------------------------------------------
+const COVERS = {
+  "debut": {
+    pochette: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-x0NlwFE0FWNT_mG33qgYvTbYPojvsuZplPk96X9C3Q&s=10",
+    jeu: "img/debut.jpeg"
+  },
+  "fearless": {
+    pochette: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e027b25c072237f29ee50025fdc",
+    jeu: "img/fearless.jpeg"
+  },
+  "speaknow": {
+    pochette: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e11a75a2f2ff39cec788a015",
+    jeu: "img/speaknow.jpeg"
+  },
+  "red": {
+    pochette: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02254c8a09649551438b20f4c0",
+    jeu: "img/red.jpeg"
+  },
+  "1989": {
+    pochette: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0252b2a3824413eefe9e33817a",
+    jeu: "img/1989.jpeg"
+  },
+  "reputation": {
+    pochette: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02da5d5aeeabacacc1263c0f4b",
+    jeu: "img/reputation.jpeg"
+  },
+  "lover": {
+    pochette: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e787cffec20aa2a396a61647",
+    jeu: "img/lover.jpeg"
+  },
+  "folklore": {
+    pochette: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02c288028c2592f400dd0b9233",
+    jeu: "img/folklore.jpeg"
+  },
+  "evermore": {
+    pochette: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0290fd9741e1838115cd90b3b6",
+    jeu: "img/evermore.jpeg"
+  },
+  "fearless-tv": {
+    pochette: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02a48964b5d9a3d6968ae3e0de",
+    jeu: "img/fearless-tv.jpeg"
+  },
+  "red-tv": {
+    pochette: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02318443aab3531a0558e79a4d",
+    jeu: "img/red-tv.jpeg"
+  },
+  "midnights": {
+    pochette: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02fa747621a53c8e2cc436dee0",
+    jeu: "img/midnight.jpeg"
+  },
+  "speaknow-tv": {
+    pochette: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e020b04da4f224b51ff86e0a481",
+    jeu: "img/speaknow-tv.jpeg"
+  },
+  "1989-tv": {
+    pochette: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e024110bfab1185fdfc9dfc2cf0",
+    jeu: "img/1989-tv.jpeg"
+  },
+  "ttpd": {
+    pochette: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e028ecc33f195df6aa257c39eaa",
+    jeu: "img/TTPD.jpeg"
+  },
+  "showgirl": {
+    pochette: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02d7812467811a7da6e6a44902",
+    jeu: "img/TLOAS.jpeg"
+  },
+  "encore": {
+    pochette: "https://i.scdn.co/image/ab67616d0000b273cf3de6b538d8b1ed73a4d5d1",
+    jeu: "img/theencore.jpeg"
+  }
+};
+
+// --------------------------------------------------------------------------
 // 1. LES ÈRES (chronologie + anecdotes + jeux)
 // --------------------------------------------------------------------------
 // Les versions réenregistrées portent "tv: true" (exclues du jeu d'association).
 const ERAS = [
   {
     id: "debut", title: "Taylor Swift", short: "Debut", release: "2006-10-24",
-    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-x0NlwFE0FWNT_mG33qgYvTbYPojvsuZplPk96X9C3Q&s=10",
     colors: { bg: "#0e2a24", accent: "#3fc3a0", ink: "#e8fff7" },
     tagline: "Une guitare, une adolescente et Nashville.",
     context: "Premier album, country, sorti chez Big Machine Records alors que Taylor avait 16 ans. L'édition standard compte 11 titres.",
@@ -27,7 +105,6 @@ const ERAS = [
   },
   {
     id: "fearless", title: "Fearless", short: "Fearless", release: "2008-11-11",
-    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLzTIOV6nJwbsxhVVLc_gaYAwAwEEarS34VFr-2g6PZg&s=10",
     colors: { bg: "#2d2208", accent: "#e8c15a", ink: "#fff6dc" },
     tagline: "Robes dorées, contes de fées et premiers grands refrains.",
     context: "Deuxième album, porté par Love Story et You Belong with Me. L'édition standard compte 13 titres.",
@@ -43,7 +120,6 @@ const ERAS = [
   },
   {
     id: "speaknow", title: "Speak Now", short: "Speak Now", release: "2010-10-25",
-    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRI_DHIjsloyM10HKHQQNQAoIA4J_cf831rA4QQAiwP2A&s",
     colors: { bg: "#2a1140", accent: "#b57bee", ink: "#f5ebff" },
     tagline: "Robe violette, plume en main : tout est écrit par elle.",
     context: "Troisième album, dont elle a écrit seule toutes les chansons, coproduit avec Nathan Chapman. L'édition standard compte 14 titres.",
@@ -59,7 +135,6 @@ const ERAS = [
   },
   {
     id: "red", title: "Red", short: "Red", release: "2012-10-22",
-    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqJFFtXoomi_ZCLsmlHw0A6533zQyc1THOlroMCnP_sQ&s",
     colors: { bg: "#3a0c12", accent: "#e0364a", ink: "#ffe9ec" },
     tagline: "Écharpes, feuilles d'automne et émotions rouge vif.",
     context: "Quatrième album, entre country, pop et rock, que Taylor présente comme un album de rupture.",
@@ -75,7 +150,6 @@ const ERAS = [
   },
   {
     id: "1989", title: "1989", short: "1989", release: "2014-10-27",
-    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-ZfJN1Jps-05nwY1E2rHemrdMHPLYOQf-VbTEVtP0KA&s=10",
     colors: { bg: "#0f2a3f", accent: "#6cc4f0", ink: "#eaf8ff" },
     tagline: "Pop synthétique, mouettes et polaroïds.",
     context: "Cinquième album et passage assumé à la pop. Le titre est son année de naissance. L'édition standard compte 13 titres.",
@@ -91,7 +165,6 @@ const ERAS = [
   },
   {
     id: "reputation", title: "reputation", short: "reputation", release: "2017-11-10",
-    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTge42Pfg5XFXXbNJv9Rpf-bmgpBMxcoFiGXn2Sq3tgjA&s=10",
     colors: { bg: "#0a0a0a", accent: "#9aa0a6", ink: "#f2f2f2" },
     tagline: "Serpents, noir et blanc, réinvention.",
     context: "Sixième album, plus sombre et électronique, venu après une période de forte pression médiatique. 15 titres.",
@@ -107,7 +180,6 @@ const ERAS = [
   },
   {
     id: "lover", title: "Lover", short: "Lover", release: "2019-08-23",
-    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqS4K4pNb0uD_0CsOmaVpP05KJ0y0Ml21Y8Pq1vcdG1g&s=10",
     colors: { bg: "#3a1230", accent: "#ff7ac8", ink: "#fff0f9" },
     tagline: "Pastels, ciel rose et couleurs retrouvées.",
     context: "Septième album et le premier chez Republic Records, lumineux et varié. 18 titres.",
@@ -123,7 +195,6 @@ const ERAS = [
   },
   {
     id: "folklore", title: "folklore", short: "folklore", release: "2020-07-24",
-    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_o6Vk1iHmGv5ULfC5RvSENjLdLlN9isI9Fo7P0kKO6A&s=10",
     colors: { bg: "#1d2327", accent: "#b9c2c7", ink: "#eef2f3" },
     tagline: "Forêt, cardigan et récits imaginaires.",
     context: "Huitième album, indie folk, publié par surprise pendant le confinement. 16 titres en édition standard.",
@@ -139,7 +210,6 @@ const ERAS = [
   },
   {
     id: "evermore", title: "evermore", short: "evermore", release: "2020-12-11",
-    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRs829B8GwjLPkFBpPR6SprN6QhAObsZ7ybVZ4w5AOggA&s=10",
     colors: { bg: "#2b1a0f", accent: "#d08a4e", ink: "#fff1e3" },
     tagline: "Manteaux d'hiver, bois et sœur jumelle de folklore.",
     context: "Neuvième album, présenté comme le disque sœur de folklore et publié par surprise. 15 titres en édition standard.",
@@ -155,7 +225,6 @@ const ERAS = [
   },
   {
     id: "fearless-tv", title: "Fearless (Taylor's Version)", short: "Fearless TV", release: "2021-04-09", tv: true,
-    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLzTIOV6nJwbsxhVVLc_gaYAwAwEEarS34VFr-2g6PZg&s=10",
     colors: { bg: "#2d2208", accent: "#e8c15a", ink: "#fff6dc" },
     tagline: "Le premier album réenregistré.",
     context: "Premier réenregistrement, publié chez Republic Records pour reprendre le contrôle de sa musique. 26 titres en numérique, dont six From the Vault.",
@@ -171,7 +240,6 @@ const ERAS = [
   },
   {
     id: "red-tv", title: "Red (Taylor's Version)", short: "Red TV", release: "2021-11-12", tv: true,
-    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqJFFtXoomi_ZCLsmlHw0A6533zQyc1THOlroMCnP_sQ&s",
     colors: { bg: "#3a0c12", accent: "#e0364a", ink: "#ffe9ec" },
     tagline: "30 titres et un All Too Well de 10 minutes.",
     context: "Deuxième réenregistrement : 30 titres, dont neuf From the Vault.",
@@ -187,7 +255,6 @@ const ERAS = [
   },
   {
     id: "midnights", title: "Midnights", short: "Midnights", release: "2022-10-21",
-    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbftm-D0w1ZdzXvo40gOm5gsilbXSJVgLyykqqFQQKaA&s=10",
     colors: { bg: "#0f1030", accent: "#7f8cff", ink: "#eceeff" },
     tagline: "Treize nuits blanches, pour treize chansons.",
     context: "Dixième album, concept sur treize nuits sans sommeil de sa vie. 13 titres en édition standard.",
@@ -203,7 +270,6 @@ const ERAS = [
   },
   {
     id: "speaknow-tv", title: "Speak Now (Taylor's Version)", short: "Speak Now TV", release: "2023-07-07", tv: true,
-    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRI_DHIjsloyM10HKHQQNQAoIA4J_cf831rA4QQAiwP2A&s",
     colors: { bg: "#2a1140", accent: "#b57bee", ink: "#f5ebff" },
     tagline: "L'album violet, réenregistré.",
     context: "Troisième réenregistrement : 22 titres, dont six From the Vault.",
@@ -219,7 +285,6 @@ const ERAS = [
   },
   {
     id: "1989-tv", title: "1989 (Taylor's Version)", short: "1989 TV", release: "2023-10-27", tv: true,
-    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-ZfJN1Jps-05nwY1E2rHemrdMHPLYOQf-VbTEVtP0KA&s=10",
     colors: { bg: "#0f2a3f", accent: "#6cc4f0", ink: "#eaf8ff" },
     tagline: "1989, neuf ans plus tard, jour pour jour.",
     context: "Quatrième réenregistrement : 21 titres en édition standard, dont cinq From the Vault.",
@@ -235,7 +300,6 @@ const ERAS = [
   },
   {
     id: "ttpd", title: "The Tortured Poets Department", short: "TTPD", release: "2024-04-19",
-    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiVT7bjHriVgDbK_lXHgR7MEwqWiBL2ha8-HNeY2B3tw&s=10",
     colors: { bg: "#17140f", accent: "#d8cdb8", ink: "#f6f1e6" },
     tagline: "Machine à écrire, encre et poèmes.",
     context: "Onzième album, très écrit et sombre. 16 titres, portés à 31 par The Anthology, publiée deux heures après.",
@@ -251,7 +315,6 @@ const ERAS = [
   },
   {
     id: "showgirl", title: "The Life of a Showgirl", short: "Showgirl", release: "2025-10-03",
-    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0jDSg1NvMW320Ma_jCwwNniKorfQb8eC0y9xtQL4Fdg&s=10",
     colors: { bg: "#3a1a05", accent: "#ff9b3d", ink: "#fff3e6" },
     tagline: "Paillettes, coulisses et rappels.",
     context: "Douzième album, 12 titres produits avec Max Martin et Shellback, enregistrés à Stockholm pendant l'Eras Tour.",
@@ -267,7 +330,6 @@ const ERAS = [
   },
   {
     id: "encore", title: "The Life of a Showgirl : The Encore", short: "The Encore", release: "2026-09-25",
-    cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGlyohCKLQNOPi37wNpWIaS920YWd9MdGQX8NZbtCZiQ&s=10",
     colors: { bg: "#2a0f2e", accent: "#f06bd0", ink: "#ffeefb" },
     tagline: "Le rappel : quatre nouvelles chansons.",
     context: "Réédition de Showgirl avec quatre nouveaux titres, enregistrés en Suède avec Max Martin et Shellback.",
@@ -282,6 +344,13 @@ const ERAS = [
     ]
   }
 ];
+
+// Associe à chaque ère ses images définies dans COVERS
+ERAS.forEach((era) => {
+  const images = COVERS[era.id] || {};
+  era.cover = images.pochette || '';
+  era.gameCover = images.jeu || era.cover;
+});
 
 // --------------------------------------------------------------------------
 // 2. RADAR ACTUS & ANNIVERSAIRES
